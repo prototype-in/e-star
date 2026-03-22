@@ -1,0 +1,60 @@
+{
+    "name": "prototype-in/e-star",
+    "description": "Loyalty reward ledger skeleton \u2014 PSR-7/15 IO gates, systemd-style service registry, urn-router wired. No web layer required.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "loyalty",
+        "reward",
+        "star",
+        "skeleton",
+        "console",
+        "psr-7",
+        "psr-15",
+        "adr",
+        "prototype.in"
+    ],
+    "authors": [
+        {
+            "name": "Povilas Brilius",
+            "email": "povilas@prototype.in",
+            "homepage": "https://prototype.in",
+            "role": "Architect"
+        }
+    ],
+    "require": {
+        "ext-sodium": "*",
+        "league/tactician": "^1.1",
+        "php": "^8.1",
+        "prototype-in/urn-router": "^1.0",
+        "psr/container": "^2.0",
+        "psr/http-message": "^1.1|^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0",
+        "psr/log": "^3.0",
+        "ramsey/uuid": "^4.7"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "nyholm/psr7": "^1.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "PrototypeIn\\EStar\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PrototypeIn\\EStar\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/e-star"
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

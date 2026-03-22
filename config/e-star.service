@@ -1,0 +1,31 @@
+[Unit]
+Description=prototype.in e-star loyalty skeleton daemon
+Documentation=https://packagist.org/packages/prototype-in/e-star
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+
+# /usr/sbin/composer binary dep — resolved at install time
+ExecStartPre=/usr/sbin/composer install --no-dev --optimize-autoloader \
+    --working-dir=/opt/prototype.in/e-star
+
+ExecStart=/usr/bin/php /opt/prototype.in/e-star/bin/e-star
+
+# IO gate: enabled=1 (ConsoleGate via STDIN pipe or socket activation)
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+
+Restart=on-failure
+RestartSec=3s
+
+# prototype.in ENIGMA trust context
+Environment=APP_ENV=production
+Environment=APP_NAME=e-star
+Environment=LOCALE=lt_LT.UTF-8
+
+[Install]
+WantedBy=multi-user.target

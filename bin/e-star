@@ -1,0 +1,40 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * e-star — prototype.in loyalty skeleton CLI
+ *
+ * Usage:
+ *   echo '{"method":"EARN","path":"/stars/earn","stars":10,"memo":"Hesburger"}' | php bin/e-star
+ *   echo '{"method":"QUERY","path":"/stars/balance"}' | php bin/e-star
+ *
+ * Deps resolved via /usr/sbin/composer (system binary):
+ *   /usr/sbin/composer require prototype-in/e-star
+ */
+
+// Autoloader — supports both standalone install and vendor embed
+$autoloaders = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+$loaded = false;
+foreach ($autoloaders as $autoloader) {
+    if (file_exists($autoloader)) {
+        require_once $autoloader;
+        $loaded = true;
+        break;
+    }
+}
+
+if (!$loaded) {
+    fwrite(STDERR, "autoload.php not found. Run: /usr/sbin/composer install\n");
+    exit(1);
+}
+
+use PrototypeIn\EStar\Kernel\Kernel;
+
+Kernel::create()->boot()->run();

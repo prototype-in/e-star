@@ -1,0 +1,7 @@
+vendor/
+.phpunit.result.cache
+phpunit.xml.dist
+composer.lock
+coverage/
+/var/lib/e-star/
+*.out.json
